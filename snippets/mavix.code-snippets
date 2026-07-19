@@ -1,0 +1,227 @@
+{
+  "Mavix Provider": {
+    "prefix": [
+      "mxp",
+      "mxprovider"
+    ],
+    "body": [
+      "MavixProvider<${1:}Mavix>(",
+      "  create: (context) => ${1}Mavix(),",
+      "  child: ${2:const Placeholder()},",
+      "),"
+    ],
+    "description": "Creates a MavixProvider"
+  },
+  "Mavix Provider Value": {
+    "prefix": [
+      "mxpv",
+      "mxprovidervalue"
+    ],
+    "body": [
+      "MavixProvider<${1:}Mavix>.value(",
+      "  value: ${1}Mavix(),",
+      "  child: ${2:const Placeholder()},",
+      "),"
+    ],
+    "description": "Creates a MavixProvider.value"
+  },
+  "Mavix Multi Provider": {
+    "prefix": [
+      "mxmp",
+      "mxmultiprovider"
+    ],
+    "body": [
+      "MavixMultiProvider(",
+      "  providers: [",
+      "    MavixProvider<${1:}Mavix>(",
+      "      create: (context) => ${1}Mavix(),",
+      "    ),",
+      "  ],",
+      "  child: ${2:const Placeholder()},",
+      "),"
+    ],
+    "description": "Creates a MavixMultiProvider"
+  },
+  "Mavix Builder": {
+    "prefix": [
+      "mxb",
+      "mxbuilder"
+    ],
+    "body": [
+      "MavixBuilder<${1:}Mavix, ${1}State>(",
+      "  builder: (context, state) {",
+      "    return ${2:const Placeholder()};",
+      "  },",
+      "),"
+    ],
+    "description": "Creates a MavixBuilder"
+  },
+  "Mavix Builder With Filter": {
+    "prefix": [
+      "mxbw",
+      "mxbuilderwhen"
+    ],
+    "body": [
+      "MavixBuilder<${1:}Mavix, ${1}State>(",
+      "  buildWhen: (previous, current) {",
+      "    return ${2:previous != current};",
+      "  },",
+      "  builder: (context, state) {",
+      "    return ${3:const Placeholder()};",
+      "  },",
+      "),"
+    ],
+    "description": "Creates a MavixBuilder with buildWhen"
+  },
+  "Mavix Selector": {
+    "prefix": [
+      "mxs",
+      "mxselector"
+    ],
+    "body": [
+      "MavixSelector<${1:}Mavix, ${1}State, ${2:dynamic}>(",
+      "  selector: (state) => ${3:state},",
+      "  builder: (context, value) {",
+      "    return ${4:const Placeholder()};",
+      "  },",
+      "),"
+    ],
+    "description": "Creates a MavixSelector"
+  },
+  "Mavix Listener": {
+    "prefix": [
+      "mxl",
+      "mxlistener"
+    ],
+    "body": [
+      "MavixListener<${1:}Mavix, ${1}Activity>(",
+      "  listener: (context, activity) {",
+      "    switch (activity) {",
+      "      ${2:// Handle activities.}",
+      "    }",
+      "  },",
+      "  child: ${3:const Placeholder()},",
+      "),"
+    ],
+    "description": "Creates a MavixListener"
+  },
+  "Mavix Listener With Filter": {
+    "prefix": [
+      "mxlw",
+      "mxlistenerwhen"
+    ],
+    "body": [
+      "MavixListener<${1:}Mavix, ${1}Activity>(",
+      "  listenWhen: (activity) => ${2:true},",
+      "  listener: (context, activity) {",
+      "    ${3:// Handle activity.}",
+      "  },",
+      "  child: ${4:const Placeholder()},",
+      "),"
+    ],
+    "description": "Creates a MavixListener with listenWhen"
+  },
+  "Mavix Multi Listener": {
+    "prefix": [
+      "mxml",
+      "mxmultilistener"
+    ],
+    "body": [
+      "MavixMultiListener(",
+      "  listeners: [",
+      "    MavixListener<${1:}Mavix, ${1}Activity>(",
+      "      listener: (context, activity) {",
+      "        ${2:// Handle activity.}",
+      "      },",
+      "    ),",
+      "  ],",
+      "  child: ${3:const Placeholder()},",
+      "),"
+    ],
+    "description": "Creates a MavixMultiListener"
+  },
+  "Mavix Repository Provider": {
+    "prefix": [
+      "mxrp",
+      "mxrepositoryprovider"
+    ],
+    "body": [
+      "MavixRepositoryProvider<${1:}Repository>(",
+      "  create: (context) => ${1}Repository(),",
+      "  child: ${2:const Placeholder()},",
+      "),"
+    ],
+    "description": "Creates a MavixRepositoryProvider"
+  },
+  "Mavix Repository Provider With Dispose": {
+    "prefix": [
+      "mxrpd",
+      "mxrepositoryproviderdispose"
+    ],
+    "body": [
+      "MavixRepositoryProvider<${1:}Repository>(",
+      "  create: (context) => ${1}Repository(),",
+      "  dispose: (repository) => repository.${2:close}(),",
+      "  child: ${3:const Placeholder()},",
+      "),"
+    ],
+    "description": "Creates a MavixRepositoryProvider with dispose"
+  },
+  "Mavix Multi Repository Provider": {
+    "prefix": [
+      "mxmrp",
+      "mxmultirepositoryprovider"
+    ],
+    "body": [
+      "MavixMultiRepositoryProvider(",
+      "  providers: [",
+      "    MavixRepositoryProvider<${1:}Repository>(",
+      "      create: (context) => ${1}Repository(),",
+      "    ),",
+      "  ],",
+      "  child: ${2:const Placeholder()},",
+      "),"
+    ],
+    "description": "Creates a MavixMultiRepositoryProvider"
+  },
+  "Read Mavix": {
+    "prefix": [
+      "mx",
+      "mavix"
+    ],
+    "body": [
+      "context.mavix<${1:}Mavix>();"
+    ],
+    "description": "Reads Mavix from BuildContext"
+  },
+  "Read Mavix Method": {
+    "prefix": [
+      "mxm",
+      "mavixmethod"
+    ],
+    "body": [
+      "context.mavix<${1:}Mavix>().${2:method}(${3});"
+    ],
+    "description": "Reads Mavix and invokes a method"
+  },
+  "Read Repository": {
+    "prefix": [
+      "mxr",
+      "mavixrepository"
+    ],
+    "body": [
+      "context.mavixRepository<${1:}Repository>();"
+    ],
+    "description": "Reads a repository from BuildContext"
+  },
+  "Mavix Log Observer": {
+    "prefix": [
+      "mxobserver",
+      "mxlogobserver"
+    ],
+    "body": [
+      "MavixConfig.observer = const MavixLogObserver();"
+    ],
+    "description": "Enables the default Mavix log observer"
+  }
+}

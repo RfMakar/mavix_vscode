@@ -1,0 +1,104 @@
+{
+  "name": "mavix-vscode",
+  "displayName": "Mavix",
+  "description": "VS Code tools for the Mavix Flutter state manager.",
+  "version": "0.2.15",
+  "publisher": "rfmakar",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Snippets",
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:dart",
+    "onCommand:mavix.create",
+    "onCommand:mavix.wrapWithProvider",
+    "onCommand:mavix.wrapWithMultiProvider",
+    "onCommand:mavix.wrapWithBuilder",
+    "onCommand:mavix.wrapWithSelector",
+    "onCommand:mavix.wrapWithListener",
+    "onCommand:mavix.wrapWithMultiListener",
+    "onCommand:mavix.wrapWithRepositoryProvider",
+    "onCommand:mavix.wrapWithMultiRepositoryProvider"
+  ],
+  "main": "./out/extension.js",
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "check": "tsc --noEmit -p ./",
+    "package": "npm run compile && vsce package"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "mavix.create",
+        "title": "New Mavix",
+        "category": "Mavix"
+      },
+      {
+        "command": "mavix.wrapWithProvider",
+        "title": "Wrap with MavixProvider",
+        "category": "Mavix"
+      },
+      {
+        "command": "mavix.wrapWithMultiProvider",
+        "title": "Wrap with MavixMultiProvider",
+        "category": "Mavix"
+      },
+      {
+        "command": "mavix.wrapWithBuilder",
+        "title": "Wrap with MavixBuilder",
+        "category": "Mavix"
+      },
+      {
+        "command": "mavix.wrapWithSelector",
+        "title": "Wrap with MavixSelector",
+        "category": "Mavix"
+      },
+      {
+        "command": "mavix.wrapWithListener",
+        "title": "Wrap with MavixListener",
+        "category": "Mavix"
+      },
+      {
+        "command": "mavix.wrapWithMultiListener",
+        "title": "Wrap with MavixMultiListener",
+        "category": "Mavix"
+      },
+      {
+        "command": "mavix.wrapWithRepositoryProvider",
+        "title": "Wrap with MavixRepositoryProvider",
+        "category": "Mavix"
+      },
+      {
+        "command": "mavix.wrapWithMultiRepositoryProvider",
+        "title": "Wrap with MavixMultiRepositoryProvider",
+        "category": "Mavix"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "mavix.create",
+          "when": "explorerResourceIsFolder",
+          "group": "mavix@1"
+        }
+      ]
+    },
+    "snippets": [
+      {
+        "language": "dart",
+        "path": "./snippets/mavix.code-snippets"
+      }
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.5.0"
+  }
+}
