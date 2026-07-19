@@ -1,14 +1,36 @@
 {
   "name": "mavix-vscode",
   "displayName": "Mavix",
-  "description": "VS Code tools for the Mavix Flutter state manager.",
-  "version": "0.2.15",
-  "publisher": "rfmakar",
+  "description": "Code generation, snippets, and widget refactors for the Mavix Flutter state manager.",
+  "version": "0.2.0",
+  "publisher": "devmakar",
   "license": "MIT",
+  "icon": "media/mavix-icon.png",
+  "galleryBanner": {
+    "color": "#07162d",
+    "theme": "dark"
+  },
+  "keywords": [
+    "mavix",
+    "flutter",
+    "dart",
+    "state-management",
+    "snippets",
+    "code-actions"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RfMakar/mavix_vscode.git"
+  },
+  "homepage": "https://github.com/RfMakar/mavix_vscode#readme",
+  "bugs": {
+    "url": "https://github.com/RfMakar/mavix_vscode/issues"
+  },
   "engines": {
     "vscode": "^1.90.0"
   },
   "categories": [
+    "Programming Languages",
     "Snippets",
     "Other"
   ],
@@ -26,10 +48,11 @@
   ],
   "main": "./out/extension.js",
   "scripts": {
+    "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
     "check": "tsc --noEmit -p ./",
-    "package": "npm run compile && vsce package"
+    "package": "vsce package"
   },
   "contributes": {
     "commands": [
